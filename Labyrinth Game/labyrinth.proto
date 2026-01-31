@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+service Labyrinth {
+  rpc GetLabyrinthInfo(EmptyRequest) returns (LabyrinthInfo) {}
+  rpc GetPlayerStatus(EmptyRequest) returns (PlayerStatus) {}
+  rpc RegisterMove(MoveRequest) returns (MoveResponse) {}
+  rpc Revelio(RevelioRequest) returns (stream Position) {}
+  rpc Bombarda(stream Position) returns (EmptyResponse) {}
+}
+
+message EmptyRequest {}
+
+message LabyrinthInfo {
+  int32 width = 1;
+  int32 height = 2;
+}
+
+message PlayerStatus {
+  int32 score = 1;                // Field number should start from 1
+  int32 health = 2;               // Changed to 2 (was 3)
+  Position current_position = 3;   // Changed to 3
+  int32 remaining_spells = 4;      // Changed to 4
+}
+
+message Position {
+  int32 x = 1;  // Field number should start from 1 (was 0)
+  int32 y = 2;  // Changed to 2
+}
+
+message MoveRequest {
+  string direction = 1;
+}
+
+message MoveResponse {
+  string status = 1;  // Changed to 1 (was 0)
+}
+
+message RevelioRequest {
+  Position target = 1;
+  int32 tile_type = 2;
+}
+
+message EmptyResponse {}

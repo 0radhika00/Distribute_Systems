@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+service Document {
+  rpc GetDocument(EmptyRequest) returns (DocumentResponse) {}
+  rpc Add(AddRequest) returns (AddResponse) {}
+  rpc Update(UpdateRequest) returns (UpdateResponse) {}
+  rpc Delete(DeleteRequest) returns (DeleteResponse) {}
+  rpc ListenForUpdates(ListenRequest) returns (stream DocumentResponse) {}
+}
+
+message EmptyRequest {}
+
+message DocumentResponse {
+    string content = 1;
+}
+
+message AddRequest {
+    string new_content = 1;
+    string client_ID = 2;  
+}
+
+message AddResponse {
+    string updated_content = 1;
+}
+
+message UpdateRequest {
+    string new_content = 1;
+    int32 position = 2;
+    string client_ID = 3;  
+}
+
+message UpdateResponse {
+    string updated_content = 1; 
+}
+
+message DeleteRequest {
+    int32 start_position = 1;
+    int32 end_position = 2;
+    string client_ID = 3;  
+}
+
+message DeleteResponse {
+    string updated_content = 1;
+}
+
+message ListenRequest {
+    string client_id = 1;
+    
+}
